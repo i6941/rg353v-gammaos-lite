@@ -1,0 +1,13 @@
+# GammaOS Next Lite：首次开机精简（在 sys.boot_completed 触发，PackageManager 就绪后执行）
+service lite-trim /system/bin/sh /system/bin/nano-lite-trim.sh
+    class late_start
+    user root
+    group root system
+    disabled
+    oneshot
+
+on property:sys.boot_completed=1
+    start lite-trim
+
+on post-fs-data
+    setprop persist.bootanim.skip_nano 0

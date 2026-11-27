@@ -1,0 +1,17 @@
+# 构建产物与体积大的中间文件不进仓库
+work/
+release-assets*/
+export/
+.mesh/
+.notes/
+tools/
+opencode.jsonc
+
+# 系统垃圾
+*.img
+*.img.part*
+*.zip
+*.7z*
+!docs/*.txt
+Thumbs.db
+desktop.ini

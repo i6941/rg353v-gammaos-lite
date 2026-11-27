@@ -1,0 +1,63 @@
+Slot 0:
+Metadata version: 10.0
+Metadata size: 668 bytes
+Metadata max size: 65536 bytes
+Metadata slot count: 2
+Header flags: none
+Partition table:
+------------------------
+  Name: system
+  Group: rockchip_dynamic_partitions
+  Attributes: readonly
+  Extents:
+    0 .. 6653199 linear super 2048
+------------------------
+  Name: system_ext
+  Group: rockchip_dynamic_partitions
+  Attributes: readonly
+  Extents:
+    0 .. 799 linear super 6656000
+------------------------
+  Name: vendor
+  Group: rockchip_dynamic_partitions
+  Attributes: none
+  Extents:
+    0 .. 644535 linear super 6658048
+------------------------
+  Name: product
+  Group: rockchip_dynamic_partitions
+  Attributes: readonly
+  Extents:
+    0 .. 799 linear super 7303168
+------------------------
+  Name: odm
+  Group: rockchip_dynamic_partitions
+  Attributes: readonly
+  Extents:
+    0 .. 799 linear super 7305216
+------------------------
+Super partition layout:
+------------------------
+super: 2048 .. 6655248: system (6653200 sectors)
+super: 6656000 .. 6656800: system_ext (800 sectors)
+super: 6658048 .. 7302584: vendor (644536 sectors)
+super: 7303168 .. 7303968: product (800 sectors)
+super: 7305216 .. 7306016: odm (800 sectors)
+------------------------
+Block device table:
+------------------------
+  Partition name: super
+  First sector: 2048
+  Size: 3774873600 bytes
+  Flags: none
+------------------------
+Group table:
+------------------------
+  Name: default
+  Maximum size: 0 bytes
+  Flags: none
+------------------------
+  Name: rockchip_dynamic_partitions
+  Maximum size: 3774873600 bytes
+  Flags: none
+------------------------

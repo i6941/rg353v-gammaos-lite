@@ -1,0 +1,21 @@
+# GammaOS Next Lite：首次开机精简（在 sys.boot_completed 触发，PackageManager 就绪后执行）
+service lite-trim /system/bin/sh /system/bin/nano-lite-trim.sh
+    class late_start
+    user root
+    group root system
+    disabled
+    oneshot
+
+on property:sys.boot_completed=1
+    start lite-trim
+
+on post-fs-data
+    setprop persist.bootanim.skip_nano 0
+
+# nano 接管 DRM 后停掉 SurfaceFlinger，省 ~20 MB 并避免与 nano 争 DRM master
+on property:init.svc.gammaos-nano=running
+    stop surfaceflinger
+
+# nano 退出时把 SurfaceFlinger 拉回来，避免黑屏
+on property:init.svc.gammaos-nano=stopped
+    start surfaceflinger

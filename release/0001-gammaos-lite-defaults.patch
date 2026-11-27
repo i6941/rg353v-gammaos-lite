@@ -1,0 +1,18 @@
+diff --git a/device/phh/treble/lineage_arm64_bvN.mk b/device/phh/treble/lineage_arm64_bvN.mk
+index f02820f12bd..0404e26a00e 100644
+--- a/device/phh/treble/lineage_arm64_bvN.mk
++++ b/device/phh/treble/lineage_arm64_bvN.mk
+@@ -38,3 +38,13 @@ PRODUCT_SYSTEM_DEFAULT_PROPERTIES += \
+ # wasted). Setting this here on the top-level product makefile ensures the
+ # value wins the inherit-product resolution chain.
+ PRODUCT_ENABLE_UFFD_GC := false
++
++# ---- GammaOS Next Lite: 发布用默认值（2026-11-13 加入）----
++# 1) 开箱即进 GammaOS 游戏壳（原厂默认不设该属性，会落到 Launcher3）
++PRODUCT_SYSTEM_PROPERTIES += \
++    persist.bootanim.skip_nano=0
++
++# 2) 首次开机精简用不上的预置包（脚本幂等，见 /data/local/tmp/lite-trim.log）
++PRODUCT_COPY_FILES += \
++    device/phh/treble/nano-lite-trim.sh:system/bin/nano-lite-trim.sh \
++    device/phh/treble/nano-lite-trim.rc:system/etc/init/nano-lite-trim.rc
