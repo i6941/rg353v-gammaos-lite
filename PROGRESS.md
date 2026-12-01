@@ -348,3 +348,61 @@ RetroArch 1.22 在这台机器上读的核心选项是**按核心**的那一份�
 注意：上游 GammaOS v1.4.3 的变更里写了 "the Quick Resume loop is gone"，
 说明这是官方已知问题；我们的树（2026-10-26）比 v1.4.4 还新，仍复现，
 疑与我们用 bind mount 把卡上目录挂到 /data/media/0/ROMs 有关（改变列表顺序与时间戳）。
+
+## v15 镜像（2026-11-28）
+
+### 做法
+
+整树切到上游 `f7162da`（2026-11-27），再把自己的补丁贴回：
+
+1. `git checkout f7162da`，`lineage_arm64_bvN.mk` 的 29 行增量用 `git apply --3way` 贴回（PATCH_OK）
+2. 上游把 `frameworks/base/cmds/gammaos-nano` 改成了**私有子模块**，公开仓库里只剩空指针；
+   从旧提交 `fb4ecbf` 恢复内联源码（200 个文件）
+3. 新树收紧了模块可见性，编 nano 报
+   `depends on //external/zstd:libzstd which is not visible`，
+   在 `external/zstd/Android.bp` 的 visibility 加上 `//frameworks/base/cmds/gammaos-nano` 后通过
+4. `gammaos-net` 的时钟修复（`ec4431b`）单独取回
+
+### 验证
+
+- `m -j10 systemimage` 成功，FAILED=0，system.img 3,899,969,536 B
+- 镜像内确认：`bin/gammaos-nano` 6,913,536 B、`bin/nano-lite-trim.sh`、
+  `bin/nano-cardroms.sh`、`bin/perf-mode.sh`、`etc/retroarch-cores/parallel_n64_libretro_android.so`、
+  `etc/RetroArch_aarch64.apk` 183,956,821 B、`etc/retroarch.tar.zst` 375,959,526 B、
+  两个 init rc 文件
+- super_v15.sparse.img 4,107,717,628 B；update_v15_rkfw.img 4,108,632,650 B，
+  `RKImageMaker -unpack` 通过
+- 分片 1572864000 / 1572864000 / 962904650，GitHub 端 sha256 与本地一致
+- **未实机验证**，以 pre-release 发布：https://github.com/i6941/rg353v-gammaos-lite/releases/tag/v15
+
+## 上游私有化的三个证据（2026-11-28）
+
+1. `git submodule update` 在 `gammaos-nano` 上卡死 1 小时 37 分，`.git/modules` 始终 128K，
+   连接 CLOSE-WAIT
+2. `codeload.github.com/TheGammaSqueeze/gammaos-nano/tar.gz/<sha>` 五次全部返回 14 字节
+3. `gh api repos/TheGammaSqueeze/gammaos-nano` → 404（本账号无权限）
+
+公开仓库 `GammaOSNextDistribution-14` 仍在，但 `f7162da` 起 nano 与四个 `*-nano` 模拟器
+都是空子模块，**整树已不能独立构建**。
+
+## V16 方向：从「编译源码」转为「移植二进制」
+
+依据是 llj503 的 `GammaOSNext-PokectAis` —— 他不编译，用官方预编译镜像做底，
+用 debugfs/mtools 往里塞文件（本地 OTA、核心按大小比对刷新、分区空隙回收都值得吸收）。
+
+源码证据（决定移植可行性的关键）：
+
+- `NanoMenuDrm.cpp`：`property_get_int32("persist.gammaos.nano.drm_displays", 1)`
+  屏幕数量是**属性**，默认 1，双屏机型设 2；nano 用 DRM 枚举实际连接器并带超时降级
+  → 双屏机型的二进制到单屏设备上会按 1 屏走
+- 源码里 SoC 名字共 51 处，但都是零散适配（Allwinner 编解码器名、HDMI 音频开关、开机音效设备名），
+  没有按 SoC 分支的核心逻辑
+- 结论：最佳源是 **RG DS v1.4.4**（同为 RK3566、同为 640×480），屏幕数量差异可由属性化解
+
+候选包体积：RG DS Lite 2.1+0.67 GB；GKD 350H Ultra 1.98 GB；MagicX Zero 40 2.1+1.9 GB
+
+## nano 的六套主题（可用而不改架构）
+
+`Settings > Theme Settings > Home Theme`：GammaOS（现代磁贴）、GammaOS XMB（PS3 风，当前默认）、
+DSi Menu、Minima（NextUI 式极简）、Custom / ES-DE（支持 ES-DE 主题生态）、3DS Menu。
+换主题不影响 DRM 直绘与性能。

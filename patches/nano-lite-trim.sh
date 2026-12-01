@@ -38,6 +38,14 @@ COREDIR=/data/data/com.retroarch.aarch64/cores
 SRC=/system/etc/retroarch-cores
 RACFG=/storage/emulated/0/RetroArch/config
 
+#    镜像里自带 retroarch.tar.zst（预置应用数据），首次开机由系统解包；
+#    这里最多等 120 秒，避免在解包完成前抢先安装导致目录不存在。
+i=0
+while [ ! -d "$COREDIR" ] && [ "$i" -lt 60 ]; do
+    sleep 2
+    i=$((i + 1))
+done
+
 if [ ! -f "$MARK" ] && [ -d "$COREDIR" ] && [ -f "$SRC/parallel_n64_libretro_android.so" ]; then
     # 6.1 安装 ParaLLEl N64 核心（Rice 渲染，HLE RSP：实测比 GLideN64 快约 10 帧）
     if [ ! -f "$COREDIR/parallel_n64_libretro_android.so" ]; then

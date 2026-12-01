@@ -21,6 +21,9 @@
 | `fetch_checkout_dirs.sh` | 增量方案配套：逐目录 checkout、可续传 | `bash scripts/fetch_checkout_dirs.sh` |
 | `rkfw_probe.py` | 探测 RKFW/RKAF 结构 | `python3 scripts/rkfw_probe.py fw.img` |
 | `rkfw_extract.py` | 列出/提取 RKFW 内分区（已在 Beta3 上验证） | `python3 scripts/rkfw_extract.py fw.img --list` / `--extract work/beta3` |
+| `extract_nano.sh` | 从官方/社区镜像抽 `gammaos-nano` 并体检：支持 .7z（含密码）、.xz、RKFW、整盘 GPT 镜像；输出大小/sha256/依赖库/属性数 | `bash scripts/extract_nano.sh <镜像> <工作目录> [7z密码]` |
+| `fdt_dump.py` / `scan_fdt.py` | DTB 解析与镜像内 DTB 扫描（排查设备树差异，如摇杆 ADC 调参） | `python3 scripts/fdt_dump.py x.dtb joypad` / `python3 scripts/scan_fdt.py img outdir` |
+| `split-assets.sh` | 把大镜像切成 <2GB 分片并生成 SHA256SUMS 与合并脚本（发 Release 用） | `bash scripts/split-assets.sh <文件> [输出目录] [单片大小]` |
 | `check-remote-opencode.ps1` | 检测另一台机器的 OpenCode 服务（Basic auth，不打印密码） | `./scripts/check-remote-opencode.ps1 -Url http://<zt-ip>:4096` |
 | `probe-ports.ps1` | 测对端 ZeroTier 主机若干端口是否开放（判断能否直连取文件） | `powershell -File scripts/probe-ports.ps1 -Target 192.168.191.136` |
 | `verify_source_tree.sh` | 源码包校验：gzip 完整性、目录结构、GammaOS 补丁是否 apply | `bash scripts/verify_source_tree.sh [tar] [目录]` |
