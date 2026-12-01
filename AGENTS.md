@@ -9,7 +9,10 @@
 |---|---|
 | 源码树（WSL，27 GB） | 待建：本机 WSL 内 `~/aosp/gammaos14`（Windows 侧下载缓存 `D:\rg353v\src`） |
 | Beta3 固件（RKFW，3.6 GB） | `D:\rg353v\img\GammaOS_Core_Beta3_RG_353.img`（SHA256 `2C417C69…BC93`，2026-11-09 校验通过） |
-| Beta3 解出的 super | `D:\rg353v\img\super.img`（3,451,142,144 B，2026-11-09 从固件重新解出） |
+| Beta3 解出的 super | `E:\rg353v\img\old\super_beta3.img`（3,451,142,144 B，2026-12-01 从 D 盘移到归档盘） |
+| 打包用 loader | `work/boot_loader.bin`（官方 Beta3 的 `boot.bin`，453,056 B，RKDevTool 只认这一个） |
+| 打包用 parameter | `work/parameter.txt`（Beta3 的 parameter，纯文本；不能是原始 PARM blob） |
+| 当前发布镜像 | `work/update_v15_20261201_rkfw.img`（4,108,632,650 B）；旧版 v11/v14 也留了一份在本目录 |
 | Beta3 小分区 | `work/beta3/`（8 个分区，哈希与交接清单全匹配） |
 | SD 启动参考镜像 | `D:\rg353v\img\dArkOS_RG353v_trixie_08282026.img` |
 
