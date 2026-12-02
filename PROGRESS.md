@@ -406,3 +406,17 @@ RetroArch 1.22 在这台机器上读的核心选项是**按核心**的那一份�
 `Settings > Theme Settings > Home Theme`：GammaOS（现代磁贴）、GammaOS XMB（PS3 风，当前默认）、
 DSi Menu、Minima（NextUI 式极简）、Custom / ES-DE（支持 ES-DE 主题生态）、3DS Menu。
 换主题不影响 DRM 直绘与性能。
+
+## N64 高清纹理排查（2026-12-03）
+
+- 结论写在 `docs/N64_HIRES.md`：核心 md5 相同、真正生效的选项文件是
+  `RetroArch/config/ParaLLEl N64/ParaLLEl N64.opt`（用 `cpucore` 探针实测确认），
+  核心数据目录是 `RetroArch/system/ParallelN64/`，纹理包与 `.hts` 必须放这里的
+  `hires_texture/` 和 `cache/`。
+- 已装：时之笛社区重制 v7（811 MB，4251 文件）、马里奥 64 Reloaded PNG HD（282 MB，2993 文件）；
+  另有一份 4.9 GB 的 SM64 4K `.hts` 在 `ParallelN64/cache`。
+- 在「插件 gliden64 + txHiresEnable=True + 路径正确 + AltCRC=True」全部成立的条件下，
+  无人值守启动 3 分钟仍无加载迹象（RSS 稳定约 400 MB，未生成新缓存）。
+- 剩余唯一变量：卡上时之笛/马里奥 64 均为汉化改版 ROM，与按原版 CRC 制作的纹理包不匹配；
+  需要原版（美版/日版）ROM 才能终审。
+- 新增工具：`scripts/test_hires_pack.sh`、`scripts/n64_hires_state.sh`、`scripts/n64_opt_probe.sh`。
