@@ -28,6 +28,7 @@
 | `test_hires_pack.sh` | 设备端无界面启动 N64 ROM，采样 RSS / 新生成的 `.hts` 缓存 / 内存 / 日志，判断高清纹理包是否真被加载 | `adb shell "sh /data/local/tmp/test_hires_pack.sh '<ROM>' '<pack目录>' [时长] [核心名]"` |
 | `n64_hires_state.sh` | 设备端只读体检：列出两个 N64 核心、两套 `.opt` 的插件与纹理开关、纹理包/缓存目录、日志里的 hires 行、nano 的 N64 配置位置 | `adb shell sh /data/local/tmp/n64_hires_state.sh` |
 | `n64_opt_probe.sh` | 验证某个核心选项是否真被 RetroArch 读取：改 key→无人值守启动→抓日志里指定行→自动还原；用于判断 `.opt` 还是全局 `retroarch-core-options.cfg` 生效 | `adb shell "sh /data/local/tmp/n64_opt_probe.sh '<opt文件>' '<ROM>' '<key>' '<value>' '<日志正则>' [核心] [等待秒]"` |
+| `emu_config_survey.sh` | 设备只读摸底：已装的模拟器包、PPSSPP/DraStic 配置文件位置、RetroArch 着色器目录与视频设置 | `adb shell sh /data/local/tmp/emu_config_survey.sh` |
 | `fdt_dump.py` / `scan_fdt.py` | DTB 解析与镜像内 DTB 扫描（排查设备树差异，如摇杆 ADC 调参） | `python3 scripts/fdt_dump.py x.dtb joypad` / `python3 scripts/scan_fdt.py img outdir` |
 | `split-assets.sh` | 把大镜像切成 <2GB 分片并生成 SHA256SUMS 与合并脚本（发 Release 用） | `bash scripts/split-assets.sh <文件> [输出目录] [单片大小]` |
 | `check-remote-opencode.ps1` | 检测另一台机器的 OpenCode 服务（Basic auth，不打印密码） | `./scripts/check-remote-opencode.ps1 -Url http://<zt-ip>:4096` |

@@ -420,3 +420,15 @@ DSi Menu、Minima（NextUI 式极简）、Custom / ES-DE（支持 ES-DE 主题�
 - 剩余唯一变量：卡上时之笛/马里奥 64 均为汉化改版 ROM，与按原版 CRC 制作的纹理包不匹配；
   需要原版（美版/日版）ROM 才能终审。
 - 新增工具：`scripts/test_hires_pack.sh`、`scripts/n64_hires_state.sh`、`scripts/n64_opt_probe.sh`。
+
+## 显示增强三项（2026-12-03）
+
+1. **PSP 2x**：`/storage/emulated/0/PSP/SYSTEM/ppsspp.ini` 的 `InternalResolution` 1 → 2（备份 `.bak-20261203`）。显卡后端仍是 Vulkan，缓冲渲染未改。
+2. **NDS**：DraStic 的 `_Hires3D` 本来就是开着的；把 `_UseLowResTextures` 由 true 改为 false（`/data/data/com.dsemu.drastic/shared_prefs/_Dra$t1c_Pref$_.xml`），并打开 `_ShowFPS`。
+3. **2D 主机 xBRZ**：给 Nestopia / Snes9x / Snes9x 2010 / Gambatte / mGBA / Genesis Plus GX / PicoDrive / Gearsystem / SMS Plus GX / gpSP 各写一份
+   `RetroArch/config/<核心>/<核心>.glslp`（绝对路径指向 `shaders_glsl/xbrz/shaders/xbrz-freescale.glsl`），并把该核心的 `video_driver` 设为 `gl`。
+
+**关键机制（踩坑记录）**：RetroArch 的每核心着色器不是靠 `.cfg` 里的 `video_shader` 生效的，
+而是自动加载 `config/<核心>/<核心>.glslp`（日志会出现 `[Shaders] Specific shader preset found at ...`）。
+写进 `.cfg` 的 `video_shader` 实测无效（日志只显示 `Loading stock shader`）。
+`.glslp` 里的 shader 路径要用绝对路径，否则相对路径会相对该预设目录解析而找不到文件。
