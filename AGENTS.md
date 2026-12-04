@@ -34,6 +34,7 @@
 | `flatten_and_push_roms.ps1` | 把解包后的 ROM 按系统平铺（Move-Item 不占额外空间），再用 adb 推到设备卡；只搬指定扩展名 | `powershell -File scripts/flatten_and_push_roms.ps1 -Source <目录> -Device <序列号> -TargetRoot <卡根> -Systems 'fbneo,psx'` |
 | `nas_push_systems.sh` | 在飞牛上把已挂载镜像的系统目录用 `adb push --sync` 直接推到设备卡；支持 `源:目标` 目录映射 | `ssh hermes-nas 'bash /tmp/nas_push_systems.sh <镜像挂载点> <卡根> sfc famicom gba n64 megadrive:genesis'` |
 | `nas_push_tar.sh` | 同上但改用「NAS 打包 tar → 推单文件 → 设备端解包」，绕开 exFAT 上 adb 逐文件 `fchown` 失败与小文件开销 | `ssh hermes-nas 'bash /tmp/nas_push_tar.sh <镜像挂载点> <卡根> sfc famicom gba n64'` |
+| `nas_install_apks.sh` | 在飞牛上把 APK 逐个 `adb install -r` 到设备并打印结果；失败会显示 ABIs 之类原因 | `ssh hermes-nas 'bash /tmp/nas_install_apks.sh <APK目录> <文件名1> [文件名2 ...]'` |
 | `fdt_dump.py` / `scan_fdt.py` | DTB 解析与镜像内 DTB 扫描（排查设备树差异，如摇杆 ADC 调参） | `python3 scripts/fdt_dump.py x.dtb joypad` / `python3 scripts/scan_fdt.py img outdir` |
 | `split-assets.sh` | 把大镜像切成 <2GB 分片并生成 SHA256SUMS 与合并脚本（发 Release 用） | `bash scripts/split-assets.sh <文件> [输出目录] [单片大小]` |
 | `check-remote-opencode.ps1` | 检测另一台机器的 OpenCode 服务（Basic auth，不打印密码） | `./scripts/check-remote-opencode.ps1 -Url http://<zt-ip>:4096` |
