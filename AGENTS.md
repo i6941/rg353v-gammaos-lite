@@ -29,7 +29,9 @@
 | `n64_hires_state.sh` | 设备端只读体检：列出两个 N64 核心、两套 `.opt` 的插件与纹理开关、纹理包/缓存目录、日志里的 hires 行、nano 的 N64 配置位置 | `adb shell sh /data/local/tmp/n64_hires_state.sh` |
 | `n64_opt_probe.sh` | 验证某个核心选项是否真被 RetroArch 读取：改 key→无人值守启动→抓日志里指定行→自动还原；用于判断 `.opt` 还是全局 `retroarch-core-options.cfg` 生效 | `adb shell "sh /data/local/tmp/n64_opt_probe.sh '<opt文件>' '<ROM>' '<key>' '<value>' '<日志正则>' [核心] [等待秒]"` |
 | `rom_inventory.sh` | 设备端 ROM 库存盘点：各系统文件数、PSP/NDS 目录内容、其它可能的 ROM 位置 | `adb shell sh /data/local/tmp/rom_inventory.sh` |
-| `nas_emuelec_inventory.sh` | 在飞牛上只读挂载 EmuELEC/MuOS 整卡镜像并盘点各系统 ROM 数量，结束自动卸载、释放 loop | `ssh hermes-nas 'bash /tmp/nas_emuelec_inventory.sh <镜像路径>'` |
+| `nas_emuelec_inventory.sh` | 在飞牛上只读挂载 EmuELEC/MuOS 整卡镜像并盘点各系统 ROM 数量，结束自动卸载、释放 loop；给第二个参数（系统名）则列出该目录的文件与子目录体积 | `ssh hermes-nas 'bash /tmp/nas_emuelec_inventory.sh <镜像> [系统]'` |
+| `nas_export_roms.sh` | 在飞牛上只读挂载整卡镜像并按相对路径导出成 tar，结束自动卸载 | `ssh hermes-nas 'bash /tmp/nas_export_roms.sh <镜像> <输出tar> <相对路径...>'` |
+| `flatten_and_push_roms.ps1` | 把解包后的 ROM 按系统平铺（Move-Item 不占额外空间），再用 adb 推到设备卡；只搬指定扩展名 | `powershell -File scripts/flatten_and_push_roms.ps1 -Source <目录> -Device <序列号> -TargetRoot <卡根> -Systems 'fbneo,psx'` |
 | `fdt_dump.py` / `scan_fdt.py` | DTB 解析与镜像内 DTB 扫描（排查设备树差异，如摇杆 ADC 调参） | `python3 scripts/fdt_dump.py x.dtb joypad` / `python3 scripts/scan_fdt.py img outdir` |
 | `split-assets.sh` | 把大镜像切成 <2GB 分片并生成 SHA256SUMS 与合并脚本（发 Release 用） | `bash scripts/split-assets.sh <文件> [输出目录] [单片大小]` |
 | `check-remote-opencode.ps1` | 检测另一台机器的 OpenCode 服务（Basic auth，不打印密码） | `./scripts/check-remote-opencode.ps1 -Url http://<zt-ip>:4096` |

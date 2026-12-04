@@ -43,3 +43,18 @@ done
 echo
 echo "=== 容量 ==="
 df -h "$MNT" | tail -1
+
+# 可选：第二个参数给系统名，则列出该目录的文件名与体积（按体积排序）
+if [ -n "$2" ] && [ -d "$MNT/$2" ]; then
+  echo
+  echo "=== $2 顶层文件（按体积降序）==="
+  find "$MNT/$2" -maxdepth 1 -type f -printf '%s\t%f\n' 2>/dev/null | sort -rn | head -20 | awk -F'\t' '{printf "%8.1f MB  %s\n", $1/1048576, $2}'
+  echo
+  echo "=== $2 子目录（文件数 / 体积）==="
+  for d in "$MNT/$2"/*/; do
+    [ -d "$d" ] || continue
+    n=$(find "$d" -type f 2>/dev/null | wc -l)
+    s=$(du -sh "$d" 2>/dev/null | cut -f1)
+    printf '  %-40s %4s 个  %s\n' "$(basename "$d")" "$n" "$s"
+  done | sort -k3 -h | tail -30
+fi
